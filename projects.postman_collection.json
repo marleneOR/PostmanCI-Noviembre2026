@@ -1,0 +1,310 @@
+{
+  "info": {
+    "_postman_id": "45186141-ef4b-4fc6-a63a-b49459c2d8bb",
+    "name": "projects",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "43663188",
+    "_collection_link": "https://go.postman.co/collection/43663188-45186141-ef4b-4fc6-a63a-b49459c2d8bb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "create",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var response = pm.response.json();\r",
+              "pm.collectionVariables.set(\"project_id\", response.Id);\r",
+              "\r",
+              "//VERIFICADOR\r",
+              "\r",
+              "pm.test(\"verificador código de respuesta 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verificar nombre del proyecto\", function () {\r",
+              "    var jsonReponse = pm.response.json();\r",
+              "    pm.expect(jsonReponse.Content).to.eql(\"api-aor\");\r",
+              "})\r",
+              "\r",
+              "pm.test(\"Verificar codigo de icono\", function () {\r",
+              "    var jsonReponse = pm.response.json();\r",
+              "    pm.expect(jsonReponse.Icon).to.eql(1);\r",
+              "})\r",
+              "\r",
+              "pm.test(\"Verificar el id numérico\", function () { \r",
+              "    var jsonReponse = pm.response.json();\r",
+              "    pm.expect(jsonReponse.Id).to.be.a('number'); \r",
+              " }) "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "{{user}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"Content\": \"api-aor\",\r\n  \"Icon\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://todo.ly/api/projects.json",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "ly"
+          ],
+          "path": [
+            "api",
+            "projects.json"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//VERIFICADOR\r",
+              "\r",
+              "pm.test(\"verificador código de respuesta 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verificar nombre del proyecto\", function () {\r",
+              "    var jsonReponse = pm.response.json();\r",
+              "    pm.expect(jsonReponse.Content).to.eql(\"Curso Actualizadoo\");\r",
+              "})\r",
+              "\r",
+              "pm.test(\"Verificar codigo de icono\", function () {\r",
+              "    var jsonReponse = pm.response.json();\r",
+              "    pm.expect(jsonReponse.Icon).to.eql(5);\r",
+              "})\r",
+              "\r",
+              "pm.test(\"Verificar el id numérico\", function () { \r",
+              "    var jsonReponse = pm.response.json();\r",
+              "    pm.expect(jsonReponse.Id).to.be.a('number'); \r",
+              " }) "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "{{user}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"Content\": \"Curso Actualizadoo\",\r\n  \"Icon\": 5\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://todo.ly/api/projects/{{project_id}}.json",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "ly"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{project_id}}.json"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "consult",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "{{user}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://todo.ly/api/projects/{{project_id}}.json",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "ly"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{project_id}}.json"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//VERIFICADOR\r",
+              "\r",
+              "pm.test(\"verificador código de respuesta 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verificar nombre del proyecto\", function () {\r",
+              "    var jsonReponse = pm.response.json();\r",
+              "    pm.expect(jsonReponse.Content).to.eql(\"Curso Actualizadoo\");\r",
+              "})\r",
+              "\r",
+              "pm.test(\"Verificar delete\", function () {\r",
+              "    var jsonReponse = pm.response.json();\r",
+              "    pm.expect(jsonReponse.Deleted).to.eql(true);\r",
+              "})\r",
+              "\r",
+              "pm.test(\"Verificar el id numérico\", function () { \r",
+              "    var jsonReponse = pm.response.json();\r",
+              "    pm.expect(jsonReponse.Id).to.be.a('number'); \r",
+              " }) "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "{{user}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://todo.ly/api/projects/{{project_id}}.json",
+          "protocol": "https",
+          "host": [
+            "todo",
+            "ly"
+          ],
+          "path": [
+            "api",
+            "projects",
+            "{{project_id}}.json"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "user",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "project_id",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
